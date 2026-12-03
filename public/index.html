@@ -10,7 +10,7 @@
 <!-- 한글: Roboto Mono에 한글이 없어서 깔끔한 Noto Sans KR로 -->
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300..700&display=swap" rel="stylesheet">
 <!-- 숫자만 가운데 빗금 없는 0을 쓰려고 Roboto의 숫자만 불러옴 -->
-<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300..500&text=0123456789&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300..500&text=0123456789%40&display=swap" rel="stylesheet">
 <style>
 :root {
   --bg: #B9BABD;
@@ -196,6 +196,7 @@ body.is-home::before { opacity: 1; }
 .info .meta { margin: 0; font-size: 15px; font-weight: 360; letter-spacing: -0.02em; word-spacing: -0.2em; }
 .info .comma { margin-left: -0.2em; margin-right: -0.34em; } /* 쉼표 앞뒤 빈칸 줄이기 */
 .info .num { font-family: "Roboto", var(--font); } /* 빗금 없는 0 */
+.info .at { font-family: "Roboto", var(--font); } /* 고정폭 글꼴의 눌린 @ 대신 동그란 @ */
 /* 이메일 + 인스타그램: Seoul City 바로 밑 (2026-12-02 맨 아래에서 올림) */
 .info .foot {
   order: 3;
@@ -274,7 +275,7 @@ body.is-home::before { opacity: 1; }
       <h1 class="name">Son Yunseong</h1>
     </div>
     <div class="foot">
-      <p class="email">sonyunseong<span class="num">03</span>@gmail.com</p>
+      <p class="email">sonyunseong<span class="num">03</span><span class="at">@</span>gmail.com</p>
       <a class="insta" href="https://www.instagram.com/snyunseong/" target="_blank" rel="noopener" aria-label="인스타그램 @snyunseong"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a>
     </div>
     <p class="bio">From Seoul City ..</p>
