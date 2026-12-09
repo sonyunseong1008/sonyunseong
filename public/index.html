@@ -99,7 +99,7 @@ body.is-home::before { opacity: 1; }
 .drawing {
   max-width: 1100px;
   margin: 0 auto;
-  padding: 140px 24px 80px;
+  padding: 140px 24px 120px; /* 아래 홈 버튼에 그림이 가리지 않게 */
 }
 /* Draw: 미리보기 3장을 한 줄로 (Girl 시리즈 · Plein air 01 · Portrait 01)
    Girl 시리즈 화면: 한 줄에 두 장씩 두 줄.
@@ -233,6 +233,22 @@ body:not(.is-home) .rulebook-link { opacity: 0; visibility: hidden; pointer-even
 .rulebook-link:focus { outline: none; }
 .rulebook-link:focus-visible .papers { outline: 1px solid var(--black); outline-offset: 4px; }
 @media (prefers-reduced-motion: reduce) { .rulebook-link, .rulebook-link .papers { transition: none; } }
+/* ── 홈 버튼: 첫 화면이 아닐 때 화면 맨 아래 가운데. 누르면 첫 화면으로 ── */
+.home-link {
+  position: fixed;
+  left: 50%;
+  bottom: 28px;
+  transform: translateX(-50%);
+  z-index: 5;
+  line-height: 0;
+  transition: opacity .35s ease, visibility 0s;
+}
+body.is-home .home-link { opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .25s ease, visibility 0s linear .25s; }
+.home-link svg { display: block; transition: transform .35s ease; }
+.home-link:hover svg { transform: translateY(-2px); }
+.home-link:focus { outline: none; }
+.home-link:focus-visible svg { outline: 1px solid var(--black); outline-offset: 4px; }
+@media (prefers-reduced-motion: reduce) { .home-link, .home-link svg { transition: none; } }
 /* 룰북 화면: 넉 장을 한 줄로 (휴대폰은 두 장씩), 종이 비율 그대로 */
 .rows-4 { grid-template-columns: repeat(4, 1fr); }
 #view-rulebook .work img { aspect-ratio: 1457 / 2067; box-shadow: 0 1px 3px rgba(0,0,0,.18); }
@@ -244,7 +260,7 @@ body:not(.is-home) .rulebook-link { opacity: 0; visibility: hidden; pointer-even
   .series::before { transform: translate(3px, -3px); }
   .series::after { transform: translate(6px, -6px); }
   .viewer { padding: 40px 12px 16px; } /* 휴대폰: 제목 자리만큼 위를 비움 */
-  .drawing { padding: 120px 16px 60px; }
+  .drawing { padding: 120px 16px 104px; }
   .info { padding: 120px 16px 60px; }
 }
 </style>
@@ -271,6 +287,14 @@ body:not(.is-home) .rulebook-link { opacity: 0; visibility: hidden; pointer-even
     <path transform="translate(16.07 24.90) scale(0.55)" d="M12 2.2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17.1l-6.1 3.5 1.5-6.8-5.2-4.6 6.9-.7z" fill="#9A9A9A" stroke="#000000" stroke-width="2.18" stroke-linejoin="round"/>
   </svg>
   <span>Rulebook</span>
+</a>
+
+<!-- 홈 버튼: Draw · Info 등 첫 화면이 아닐 때 맨 아래 가운데 -->
+<a class="home-link" id="home-link" href="./" aria-label="첫 화면으로">
+  <svg viewBox="0 0 28 28" width="32" height="32" aria-hidden="true">
+    <path d="M6.4 10.6 L14 3.9 L21.6 10.6 V24.4 H16.4 V17.4 H11.6 V24.4 H6.4 Z" fill="#FFFFFF"/>
+    <path d="M3.2 13.2 L14 3.6 L24.8 13.2 M6.4 10.6 V24.4 H11.6 V17.4 H16.4 V24.4 H21.6 V10.6" fill="none" stroke="#000000" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+  </svg>
 </a>
 
 <main>
@@ -937,10 +961,18 @@ function closeRulebook(view) {
   ));
   Promise.all(anims.map(a => a.finished)).then(finish);
 }
+// 홈 버튼: 어느 화면에서든 첫 화면으로
+document.getElementById("home-link").addEventListener("click", e => {
+  e.preventDefault();
+  if (seriesBusy) return;
+  history.pushState(null, "", location.pathname + location.search);
+  route();
+});
+window.addEventListener("popstate", route);
 // 시리즈 화면에서 그림 바깥 빈 곳을 누르면 Draw 화면으로 돌아감
 document.addEventListener("click", e => {
   if (!document.querySelector(".series-view.active")) return;
-  if (e.target.closest(".work, .menu, .viewer")) return;
+  if (e.target.closest(".work, .menu, .viewer, .home-link")) return;
   closeSeries();
 });
 window.addEventListener("hashchange", route);
