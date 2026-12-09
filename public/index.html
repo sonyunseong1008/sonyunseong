@@ -215,21 +215,32 @@ body.is-home::before { opacity: 1; }
 /* ── 룰북 (보드게임 설명서): 첫 화면 별 오른쪽 위에 종이 4장 아이콘 + Rulebook ── */
 .rulebook-link {
   position: fixed;
-  left: calc(50% + 58px);
-  top: calc(50% - 150px);
+  left: 50%;
+  top: calc(50% + 34px);
   z-index: 5;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 6px;
+  gap: 5px;
   color: var(--black);
   text-decoration: none;
-  transition: opacity .35s ease, visibility 0s;
+  /* 평소엔 숨어 있다가, 첫 화면에서 별을 누르면 Draw · Info와 함께 별 아래로 나타남 */
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translate(-50%, -14px);
+  transition: opacity .3s ease, transform .35s ease, visibility 0s linear .35s;
 }
-body:not(.is-home) .rulebook-link { opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .25s ease, visibility 0s linear .25s; }
+body.is-home .menu.open ~ .rulebook-link {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translate(-50%, 0);
+  transition: opacity .3s ease .05s, transform .35s ease, visibility 0s;
+}
 .rulebook-link .papers { display: block; transition: transform .35s ease; }
 .rulebook-link:hover .papers { transform: translate(-1px, 1px); }
-.rulebook-link span { font-size: 14px; font-weight: 430; letter-spacing: 0.06em; }
+.rulebook-link span { font-size: 13px; font-weight: 430; letter-spacing: 0.06em; }
 .rulebook-link:focus { outline: none; }
 .rulebook-link:focus-visible .papers { outline: 1px solid var(--black); outline-offset: 4px; }
 @media (prefers-reduced-motion: reduce) { .rulebook-link, .rulebook-link .papers { transition: none; } }
@@ -255,7 +266,6 @@ body.is-home .home-link { opacity: 0; visibility: hidden; pointer-events: none; 
 
 @media (max-width: 480px) {
   .rows-4 { grid-template-columns: repeat(2, 1fr); }
-  .rulebook-link { left: calc(50% + 40px); top: calc(50% - 140px); }
   .rows { column-gap: 10px; row-gap: 14px; }
   .series::before { transform: translate(3px, -3px); }
   .series::after { transform: translate(6px, -6px); }
@@ -280,9 +290,9 @@ body.is-home .home-link { opacity: 0; visibility: hidden; pointer-events: none; 
   </ul>
 </nav>
 
-<!-- 룰북: 첫 화면에서만 보임. 누르면 설명서 종이가 촤르륵 펼쳐짐 -->
+<!-- 룰북: 첫 화면에서 별을 누르면 별 아래에 나타남. 누르면 설명서 종이가 촤르륵 펼쳐짐 -->
 <a class="rulebook-link" id="rulebook-link" href="#rulebook" aria-label="보드게임 룰북 보기">
-  <svg class="papers" viewBox="0 0 44 62" width="44" height="62" aria-hidden="true">
+  <svg class="papers" viewBox="0 0 44 62" width="30" height="42" aria-hidden="true">
     <rect x="0.6" y="0.6" width="42.8" height="60.8" rx="2" fill="#FFFFFF" stroke="#000000" stroke-width="1.2"/>
     <path transform="translate(16.07 24.90) scale(0.55)" d="M12 2.2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17.1l-6.1 3.5 1.5-6.8-5.2-4.6 6.9-.7z" fill="#9A9A9A" stroke="#000000" stroke-width="2.18" stroke-linejoin="round"/>
   </svg>
