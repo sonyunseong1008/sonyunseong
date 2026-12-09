@@ -212,7 +212,34 @@ body.is-home::before { opacity: 1; }
 .info .insta:hover { opacity: .6; }
 .info .bio { margin: -21.75px 0 0; max-width: 34em; /* 이름 바로 밑에 붙게 */ font-size: 15px; font-weight: 430; line-height: 1.75; letter-spacing: -0.02em; word-spacing: -0.2em; white-space: nowrap; } /* 한 줄이 중간에 끊기지 않게 */
 
+/* ── 룰북 (보드게임 설명서): 첫 화면 별 오른쪽 위에 종이 4장 아이콘 + Rulebook ── */
+.rulebook-link {
+  position: fixed;
+  left: calc(50% + 64px);
+  top: calc(50% - 104px);
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  color: var(--black);
+  text-decoration: none;
+  transition: opacity .35s ease, visibility 0s;
+}
+body:not(.is-home) .rulebook-link { opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .25s ease, visibility 0s linear .25s; }
+.rulebook-link .papers { display: block; transition: transform .35s ease; }
+.rulebook-link:hover .papers { transform: translate(-1px, 1px); }
+.rulebook-link span { font-size: 13px; font-weight: 430; letter-spacing: 0.06em; }
+.rulebook-link:focus { outline: none; }
+.rulebook-link:focus-visible .papers { outline: 1px solid var(--black); outline-offset: 4px; }
+@media (prefers-reduced-motion: reduce) { .rulebook-link, .rulebook-link .papers { transition: none; } }
+/* 룰북 화면: 넉 장을 한 줄로 (휴대폰은 두 장씩), 종이 비율 그대로 */
+.rows-4 { grid-template-columns: repeat(4, 1fr); }
+#view-rulebook .work img { aspect-ratio: 1457 / 2067; box-shadow: 0 1px 3px rgba(0,0,0,.18); }
+
 @media (max-width: 480px) {
+  .rows-4 { grid-template-columns: repeat(2, 1fr); }
+  .rulebook-link { left: calc(50% + 46px); top: calc(50% - 96px); }
   .rows { column-gap: 10px; row-gap: 14px; }
   .series::before { transform: translate(3px, -3px); }
   .series::after { transform: translate(6px, -6px); }
@@ -236,6 +263,17 @@ body.is-home::before { opacity: 1; }
     <li><a href="#info">Info</a></li>
   </ul>
 </nav>
+
+<!-- 룰북: 첫 화면에서만 보임. 누르면 설명서 종이가 촤르륵 펼쳐짐 -->
+<a class="rulebook-link" id="rulebook-link" href="#rulebook" aria-label="보드게임 룰북 보기">
+  <svg class="papers" viewBox="0 0 34 38" width="34" height="38" aria-hidden="true">
+    <rect x="11.6" y="0.6" width="21.8" height="28.4" rx="1.6" fill="#FFFFFF" stroke="#000000" stroke-width="1.2"/>
+    <rect x="7.8" y="3.6" width="21.8" height="28.4" rx="1.6" fill="#FFFFFF" stroke="#000000" stroke-width="1.2"/>
+    <rect x="4" y="6.6" width="21.8" height="28.4" rx="1.6" fill="#FFFFFF" stroke="#000000" stroke-width="1.2"/>
+    <rect x="0.6" y="9" width="21.8" height="28.4" rx="1.6" fill="#FFFFFF" stroke="#000000" stroke-width="1.2"/>
+  </svg>
+  <span>Rulebook</span>
+</a>
 
 <main>
   <section class="view" id="view-home" aria-label="홈"></section>
@@ -267,6 +305,16 @@ body.is-home::before { opacity: 1; }
       <button type="button" class="work" style="--i: 1" data-title="Plein air 02" aria-label="Plein air 02 크게 보기"><img src="images/14.jpg" width="2504" height="4920" alt="Plein air 02"></button>
       <button type="button" class="work" style="--i: 2" data-title="Plein air 03" aria-label="Plein air 03 크게 보기"><img src="images/2.jpg" width="1170" height="1540" alt="Plein air 03"></button>
       <button type="button" class="work" style="--i: 3" data-title="Plein air 04" aria-label="Plein air 04 크게 보기"><img src="images/7.jpg" width="971" height="1258" alt="Plein air 04"></button>
+    </div>
+  </section>
+
+  <!-- 룰북: 첫 화면의 종이 아이콘을 누르면 그 자리에서 펼쳐짐 -->
+  <section class="view drawing series-view series-wide" id="view-rulebook" aria-label="Rulebook">
+    <div class="rows rows-4">
+      <button type="button" class="work" style="--i: 0" data-title="Rulebook 1" aria-label="룰북 1쪽 크게 보기"><img src="images/rb-1.jpg" width="1457" height="2067" alt="룰북 표지"></button>
+      <button type="button" class="work" style="--i: 1" data-title="Rulebook 2" aria-label="룰북 2쪽 크게 보기"><img src="images/rb-2.jpg" width="1457" height="2067" alt="룰북 Gameplay"></button>
+      <button type="button" class="work" style="--i: 2" data-title="Rulebook 3" aria-label="룰북 3쪽 크게 보기"><img src="images/rb-3.jpg" width="1457" height="2067" alt="룰북 Card Effects 1"></button>
+      <button type="button" class="work" style="--i: 3" data-title="Rulebook 4" aria-label="룰북 4쪽 크게 보기"><img src="images/rb-4.jpg" width="1457" height="2067" alt="룰북 Card Effects 2"></button>
     </div>
   </section>
 
@@ -768,7 +816,7 @@ document.addEventListener("keydown", e => {
 let currentView = null;
 function route() {
   const name = location.hash.slice(1);
-  const id = ["drawing", "info", "girl", "plein-air"].includes(name) ? name : "home";
+  const id = ["drawing", "info", "girl", "plein-air", "rulebook"].includes(name) ? name : "home";
   if (id === currentView) return; // 이미 그 화면이면 그대로 (진행 중인 움직임을 끊지 않게)
   currentView = id;
   document.querySelectorAll(".enter, .from, .from-cover").forEach(el => el.classList.remove("enter", "from", "from-cover"));
@@ -824,6 +872,7 @@ function closeSeries() {
   const view = document.querySelector(".series-view.active");
   if (!view || seriesBusy) return;
   const id = view.id.replace("view-", "");
+  if (id === "rulebook") return closeRulebook(view);
   const finish = () => {
     location.hash = "drawing";
     route();
@@ -842,6 +891,52 @@ function closeSeries() {
     [{ transform: "none", opacity: 1 },
      { transform: toRect(t.getBoundingClientRect(), cover), opacity: i === 0 ? 1 : 0 }],
     { ...SERIES_MOTION, fill: "forwards" }
+  ));
+  Promise.all(anims.map(a => a.finished)).then(finish);
+}
+// ── 룰북: 종이 아이콘 자리에서 설명서 넉 장이 촤르륵 펼쳐지고, 빈 곳을 누르면 다시 아이콘으로 모여 첫 화면으로 ──
+const rulebookLink = document.getElementById("rulebook-link");
+function iconRect() {
+  const r = rulebookLink.querySelector(".papers").getBoundingClientRect();
+  return { left: r.left, top: r.top, width: r.width * 0.64, height: r.height };
+}
+const PAGE_TILT = [-14, -6, 4, 12]; // 접혀 있던 종이가 부채처럼 살짝씩 돌아가며 펼쳐짐
+rulebookLink.addEventListener("click", e => {
+  e.preventDefault();
+  if (seriesBusy) return;
+  const from = iconRect();
+  location.hash = "rulebook";
+  route();
+  if (reduceMotion.matches) return;
+  const view = document.getElementById("view-rulebook");
+  view.classList.add("from-cover");
+  seriesBusy = true;
+  const tiles = [...view.querySelectorAll(".work")];
+  const anims = tiles.map((t, i) => t.animate(
+    [{ transform: toRect(t.getBoundingClientRect(), from) + ` rotate(${PAGE_TILT[i]}deg)`, opacity: 0 },
+     { opacity: 1, offset: 0.25 },
+     { transform: "none", opacity: 1 }],
+    { duration: 560, easing: "cubic-bezier(.2, .8, .2, 1)", delay: i * 70, fill: "backwards" }
+  ));
+  Promise.all(anims.map(a => a.finished)).finally(() => { seriesBusy = false; });
+});
+function closeRulebook(view) {
+  const finish = () => {
+    location.hash = "";
+    history.replaceState(null, "", location.pathname + location.search);
+    route();
+    view.querySelectorAll(".work").forEach(t => t.getAnimations().forEach(a => a.cancel()));
+    seriesBusy = false;
+  };
+  if (reduceMotion.matches) return finish();
+  seriesBusy = true;
+  const to = iconRect();
+  const tiles = [...view.querySelectorAll(".work")];
+  const anims = tiles.map((t, i) => t.animate(
+    [{ transform: "none", opacity: 1 },
+     { opacity: 1, offset: 0.7 },
+     { transform: toRect(t.getBoundingClientRect(), to) + ` rotate(${PAGE_TILT[i]}deg)`, opacity: 0 }],
+    { duration: 420, easing: "cubic-bezier(.4, 0, .2, 1)", delay: (tiles.length - 1 - i) * 40, fill: "forwards" }
   ));
   Promise.all(anims.map(a => a.finished)).then(finish);
 }
