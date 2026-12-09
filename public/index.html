@@ -233,12 +233,11 @@ body:not(.is-home) .rulebook-link { opacity: 0; visibility: hidden; pointer-even
 .rulebook-link:focus { outline: none; }
 .rulebook-link:focus-visible .papers { outline: 1px solid var(--black); outline-offset: 4px; }
 @media (prefers-reduced-motion: reduce) { .rulebook-link, .rulebook-link .papers { transition: none; } }
-/* ── 홈 버튼: 첫 화면이 아닐 때 화면 맨 아래 가운데. 누르면 첫 화면으로 ── */
+/* ── 홈 버튼: 첫 화면이 아닐 때 화면 오른쪽 아래. 누르면 첫 화면으로 ── */
 .home-link {
   position: fixed;
-  left: 50%;
+  right: 28px;
   bottom: 28px;
-  transform: translateX(-50%);
   z-index: 5;
   line-height: 0;
   transition: opacity .35s ease, visibility 0s;
@@ -261,6 +260,7 @@ body.is-home .home-link { opacity: 0; visibility: hidden; pointer-events: none; 
   .series::after { transform: translate(6px, -6px); }
   .viewer { padding: 40px 12px 16px; } /* 휴대폰: 제목 자리만큼 위를 비움 */
   .drawing { padding: 120px 16px 104px; }
+  .home-link { right: 18px; bottom: 22px; }
   .info { padding: 120px 16px 60px; }
 }
 </style>
