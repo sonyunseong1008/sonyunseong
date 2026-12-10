@@ -64,6 +64,8 @@ body.is-home .menu { top: 50%; transform: translate(-50%, -50%); }
 }
 .menu-list li:first-child { right: calc(100% + 22px); transform: translate(18px, -50%); }
 .menu-list li:last-child  { left:  calc(100% + 22px); transform: translate(-18px, -50%); }
+/* Object: Draw 바로 밑, Draw와 오른쪽 끝을 맞춤 */
+.menu-list li.below-draw { right: calc(100% + 22px); top: calc(50% + 28px); transform: translate(18px, -50%); }
 .menu.open .menu-list li {
   opacity: 1;
   visibility: visible;
@@ -286,6 +288,7 @@ body.is-home .home-link { opacity: 0; visibility: hidden; pointer-events: none; 
   </button>
   <ul class="menu-list" id="menu-list">
     <li><a href="#drawing">Draw</a></li>
+    <li class="below-draw"><a href="#object">Object</a></li>
     <li><a href="#info">Info</a></li>
   </ul>
 </nav>
@@ -345,6 +348,11 @@ body.is-home .home-link { opacity: 0; visibility: hidden; pointer-events: none; 
       <button type="button" class="work" style="--i: 1" data-title="Rulebook 2" aria-label="룰북 2쪽 크게 보기"><img src="images/rulebook-2.jpg" width="1457" height="2067" alt="룰북 Card Effects (Basic · Basic Full Art · Star)"></button>
       <button type="button" class="work" style="--i: 2" data-title="Rulebook 3" aria-label="룰북 3쪽 크게 보기"><img src="images/rulebook-3.jpg" width="1457" height="2067" alt="룰북 Card Effects (Double · Steal · Shoes)"></button>
     </div>
+  </section>
+
+  <!-- Object: 메뉴의 Draw 밑. 작품이 들어오면 여기에 -->
+  <section class="view drawing" id="view-object" aria-label="Object">
+    <div class="rows rows-3"></div>
   </section>
 
   <section class="view info" id="view-info" aria-label="Info">
@@ -845,7 +853,7 @@ document.addEventListener("keydown", e => {
 let currentView = null;
 function route() {
   const name = location.hash.slice(1);
-  const id = ["drawing", "info", "girl", "plein-air", "rulebook"].includes(name) ? name : "home";
+  const id = ["drawing", "object", "info", "girl", "plein-air", "rulebook"].includes(name) ? name : "home";
   if (id === currentView) return; // 이미 그 화면이면 그대로 (진행 중인 움직임을 끊지 않게)
   currentView = id;
   document.querySelectorAll(".enter, .from, .from-cover").forEach(el => el.classList.remove("enter", "from", "from-cover"));
