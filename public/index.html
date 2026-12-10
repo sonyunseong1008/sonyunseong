@@ -67,7 +67,6 @@ body.is-home .menu { top: 50%; transform: translate(-50%, -50%); }
 /* 왼쪽: Draw · Object · Board Game 세로로, 가운데 줄(Object)이 별과 같은 높이 · 오른쪽 끝을 맞춤 */
 .menu-list li.left.l1 { top: calc(50% - 28px); }
 .menu-list li.left.l3 { top: calc(50% + 28px); }
-.menu-list .bg-icon { display: inline-block; vertical-align: -2px; margin-right: 7px; }
 .menu.open .menu-list li {
   opacity: 1;
   visibility: visible;
@@ -260,7 +259,7 @@ body.is-home .home-link { opacity: 0; visibility: hidden; pointer-events: none; 
   <ul class="menu-list" id="menu-list">
     <li class="left l1"><a href="#drawing">Draw</a></li>
     <li class="left l2"><a href="#object">Object</a></li>
-    <li class="left l3"><a href="#rulebook" id="rulebook-link" aria-label="Board Game 룰북 보기"><svg class="papers bg-icon" viewBox="0 0 44 62" width="11" height="15.5" aria-hidden="true"><rect x="2" y="2" width="40" height="58" rx="3" fill="#FFFFFF" stroke="#000000" stroke-width="4"/><path transform="translate(16.07 24.90) scale(0.55)" d="M12 2.2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17.1l-6.1 3.5 1.5-6.8-5.2-4.6 6.9-.7z" fill="#9A9A9A" stroke="#000000" stroke-width="4" stroke-linejoin="round"/></svg>Board Game</a></li>
+    <li class="left l3"><a href="#rulebook" id="rulebook-link" aria-label="Board Game 룰북 보기">Board Game</a></li>
     <li class="right"><a href="#info">Info</a></li>
   </ul>
 </nav>
@@ -898,8 +897,9 @@ function closeSeries() {
 // ── 룰북: 종이 아이콘 자리에서 설명서 넉 장이 촤르륵 펼쳐지고, 빈 곳을 누르면 다시 아이콘으로 모여 첫 화면으로 ──
 const rulebookLink = document.getElementById("rulebook-link");
 function iconRect() {
-  const r = rulebookLink.querySelector(".papers").getBoundingClientRect();
-  return { left: r.left, top: r.top, width: r.width, height: r.height };
+  // "Board Game" 글자 가운데에서 종이가 펼쳐지고, 다시 그 자리로 모여듦
+  const r = rulebookLink.getBoundingClientRect(), w = 16, h = w * 2067 / 1457;
+  return { left: r.left + r.width / 2 - w / 2, top: r.top + r.height / 2 - h / 2, width: w, height: h };
 }
 const PAGE_TILT = [-10, 2, 12]; // 접혀 있던 종이가 부채처럼 살짝씩 돌아가며 펼쳐짐
 rulebookLink.addEventListener("click", e => {
