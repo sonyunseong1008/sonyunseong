@@ -235,6 +235,7 @@ body.is-home .home-link { opacity: 0; visibility: hidden; pointer-events: none; 
 /* 룰북 화면: 넉 장을 한 줄로 (휴대폰은 두 장씩), 종이 비율 그대로 */
 .rows-4 { grid-template-columns: repeat(4, 1fr); }
 #view-objects .work img, #view-object .series img { aspect-ratio: 3 / 2; } /* 사진은 가로 비율 그대로 */
+.series.plain::before, .series.plain::after { display: none; } /* Object 표지: 뒤에 겹친 종이 없이 사진만 */
 .rows-1 { grid-template-columns: 1fr; max-width: 520px; margin: 0 auto; } /* Object: 표지 한 장을 가운데에 */
 #view-rulebook .work img { aspect-ratio: 1457 / 2067; box-shadow: 0 1px 3px rgba(0,0,0,.18); }
 
@@ -318,21 +319,21 @@ body.is-home .home-link { opacity: 0; visibility: hidden; pointer-events: none; 
   <!-- Object: 메뉴의 Draw 밑. 작품이 들어오면 여기에 -->
   <section class="view drawing" id="view-object" aria-label="Object">
     <div class="rows rows-1">
-      <a class="series" href="#objects" aria-label="보드게임 사진 보기"><img src="images/obj-2.jpg" width="2400" height="1600" alt="보드게임 사진"></a>
+      <a class="series plain" href="#objects" aria-label="보드게임 사진 보기"><img src="images/obj-2.jpg" width="2400" height="1600" alt="보드게임 사진"></a>
     </div>
   </section>
 
   <!-- Object 사진 묶음: Object의 표지를 누르면 열림 -->
   <section class="view drawing series-view series-wide" id="view-objects" aria-label="보드게임 사진">
     <div class="rows rows-2">
-      <button type="button" class="work" style="--i: 0" data-title="Object 01" aria-label="Object 01 크게 보기"><img src="images/obj-1.jpg" width="2400" height="1598" alt="Object 01"></button>
-      <button type="button" class="work" style="--i: 1" data-title="Object 02" aria-label="Object 02 크게 보기"><img src="images/obj-2.jpg" width="2400" height="1600" alt="Object 02"></button>
-      <button type="button" class="work" style="--i: 2" data-title="Object 03" aria-label="Object 03 크게 보기"><img src="images/obj-3.jpg" width="2400" height="1600" alt="Object 03"></button>
-      <button type="button" class="work" style="--i: 3" data-title="Object 04" aria-label="Object 04 크게 보기"><img src="images/obj-4.jpg" width="2400" height="1600" alt="Object 04"></button>
-      <button type="button" class="work" style="--i: 4" data-title="Object 05" aria-label="Object 05 크게 보기"><img src="images/obj-5.jpg" width="2400" height="1601" alt="Object 05"></button>
-      <button type="button" class="work" style="--i: 5" data-title="Object 06" aria-label="Object 06 크게 보기"><img src="images/obj-6.jpg" width="2400" height="1601" alt="Object 06"></button>
-      <button type="button" class="work" style="--i: 6" data-title="Object 07" aria-label="Object 07 크게 보기"><img src="images/obj-7.jpg" width="2172" height="1448" alt="Object 07"></button>
-      <button type="button" class="work" style="--i: 7" data-title="Object 08" aria-label="Object 08 크게 보기"><img src="images/obj-8.jpg" width="2400" height="1600" alt="Object 08"></button>
+      <button type="button" class="work" style="--i: 0" data-title="Object 01" aria-label="Object 01 크게 보기"><img src="images/obj-2.jpg" width="2400" height="1600" alt="Object 01"></button>
+      <button type="button" class="work" style="--i: 1" data-title="Object 02" aria-label="Object 02 크게 보기"><img src="images/obj-3.jpg" width="2400" height="1600" alt="Object 02"></button>
+      <button type="button" class="work" style="--i: 2" data-title="Object 03" aria-label="Object 03 크게 보기"><img src="images/obj-4.jpg" width="2400" height="1600" alt="Object 03"></button>
+      <button type="button" class="work" style="--i: 3" data-title="Object 04" aria-label="Object 04 크게 보기"><img src="images/obj-5.jpg" width="2400" height="1601" alt="Object 04"></button>
+      <button type="button" class="work" style="--i: 4" data-title="Object 05" aria-label="Object 05 크게 보기"><img src="images/obj-6.jpg" width="2400" height="1601" alt="Object 05"></button>
+      <button type="button" class="work" style="--i: 5" data-title="Object 06" aria-label="Object 06 크게 보기"><img src="images/obj-7.jpg" width="2172" height="1448" alt="Object 06"></button>
+      <button type="button" class="work" style="--i: 6" data-title="Object 07" aria-label="Object 07 크게 보기"><img src="images/obj-8.jpg" width="2400" height="1600" alt="Object 07"></button>
+      <button type="button" class="work" style="--i: 7" data-title="Object 08" aria-label="Object 08 크게 보기"><img src="images/obj-1.jpg" width="2400" height="1598" alt="Object 08"></button>
     </div>
   </section>
 
