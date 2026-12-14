@@ -64,9 +64,9 @@ body.is-home .menu { top: 50%; transform: translate(-50%, -50%); }
 }
 .menu-list li.left { right: calc(100% + 22px); transform: translate(18px, -50%); text-align: right; }
 .menu-list li.right { left: calc(100% + 22px); transform: translate(-18px, -50%); }
-/* 왼쪽: Draw · Object · Board Game 세로로, 가운데 줄(Object)이 별과 같은 높이 · 오른쪽 끝을 맞춤 */
-.menu-list li.left.l1 { top: calc(50% - 28px); }
-.menu-list li.left.l3 { top: calc(50% + 28px); }
+/* 왼쪽: Draw · Object 세로로, 두 줄의 가운데가 별과 같은 높이 · 오른쪽 끝을 맞춤 */
+.menu-list li.left.l1 { top: calc(50% - 14px); }
+.menu-list li.left.l2 { top: calc(50% + 14px); }
 .menu.open .menu-list li {
   opacity: 1;
   visibility: visible;
@@ -262,7 +262,6 @@ body.is-home .home-link { opacity: 0; visibility: hidden; pointer-events: none; 
   <ul class="menu-list" id="menu-list">
     <li class="left l1"><a href="#drawing">Draw</a></li>
     <li class="left l2"><a href="#object">Object</a></li>
-    <li class="left l3"><a href="#rulebook" id="rulebook-link" aria-label="Board Game 룰북 보기">Board Game</a></li>
     <li class="right"><a href="#info">Info</a></li>
   </ul>
 </nav>
@@ -376,7 +375,7 @@ function spinStar() {
 if (!location.hash || location.hash === "#") setTimeout(spinStar, 500);
 
 // 첫 화면에 가만히 두면 2.5초마다 똑같이 한 바퀴 핑 돎 (만지거나 메뉴가 열려 있으면 쉼)
-const IDLE_SPIN_MS = 2500;
+const IDLE_SPIN_MS = 2000;
 let idleSpinTimer = 0;
 function scheduleIdleSpin() {
   clearTimeout(idleSpinTimer);
@@ -935,11 +934,11 @@ function closeSeries() {
 const rulebookLink = document.getElementById("rulebook-link");
 function iconRect() {
   // "Board Game" 글자 가운데에서 종이가 펼쳐지고, 다시 그 자리로 모여듦
-  const r = rulebookLink.getBoundingClientRect(), w = 16, h = w * 2067 / 1457;
+  const r = rulebookLink ? rulebookLink.getBoundingClientRect() : { left: innerWidth / 2, top: innerHeight / 2, width: 0, height: 0 }, w = 16, h = w * 2067 / 1457;
   return { left: r.left + r.width / 2 - w / 2, top: r.top + r.height / 2 - h / 2, width: w, height: h };
 }
 const PAGE_TILT = [-10, 2, 12]; // 접혀 있던 종이가 부채처럼 살짝씩 돌아가며 펼쳐짐
-rulebookLink.addEventListener("click", e => {
+if (rulebookLink) rulebookLink.addEventListener("click", e => {
   e.preventDefault();
   if (seriesBusy) return;
   const from = iconRect();
