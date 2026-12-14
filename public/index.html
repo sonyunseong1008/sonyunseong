@@ -821,9 +821,25 @@ viewer.addEventListener("wheel", e => {
   if (Math.abs(wheelSum) > 60 && !busy) { go(wheelSum > 0 ? 1 : -1); wheelSum = 0; }
 }, { passive: false });
 
-viewer.addEventListener("click", () => {
+// 마우스: 그림 왼쪽 절반을 누르면 이전, 오른쪽 절반을 누르면 다음 그림 · 그림 바깥을 누르면 닫힘
+// (휴대폰 손가락 터치는 예전처럼 누르면 닫힘)
+let lastPointer = "";
+viewer.addEventListener("pointerdown", e => { lastPointer = e.pointerType; });
+const onImage = e => {
+  const r = viewerImg.getBoundingClientRect();
+  return e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom ? r : null;
+};
+viewer.addEventListener("mousemove", e => {
+  const r = target.s === 1 && lastWork && neighbors() && onImage(e);
+  viewer.style.cursor = r ? (e.clientX < r.left + r.width / 2 ? "w-resize" : "e-resize") : "";
+});
+viewer.addEventListener("click", e => {
   if (swiped) return;
   if (target.s > 1) { resetZoom(true); return; } // 확대 중에 누르면 원래 크기로
+  if (lastPointer === "mouse" && lastWork && neighbors()) {
+    const r = onImage(e);
+    if (r) { go(e.clientX < r.left + r.width / 2 ? -1 : 1); return; }
+  }
   closeViewer();
 });
 document.addEventListener("keydown", e => {
